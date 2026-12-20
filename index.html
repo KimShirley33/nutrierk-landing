@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrierk · Jugos, smoothies y shots naturales</title>
+<meta name="description" content="Bolsitas de fruta y verdura fresca listas para licuar y shots 100% naturales. Arma tu pack combinado y pide por WhatsApp. Pagos con Izipay.">
+<meta name="theme-color" content="#14332a">
+<meta property="og:title" content="Nutrierk · Healthy Nutrition & Vitality">
+<meta property="og:description" content="Arma tu pack de bolsitas para licuar y shots 100% naturales. Desde S/ 35.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nutrierk.netlify.app/">
+<meta property="og:site_name" content="Nutrierk">
+<meta property="og:locale" content="es_PE">
+<meta property="og:image" content="https://nutrierk.netlify.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shots y bebidas funcionales Nutrierk">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nutrierk.netlify.app/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@500,600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Base */
+    --ink:#14332a;          /* verde profundo: texto y fondos oscuros */
+    --ink-2:#1d4537;
+    --cream:#fff8ef;
+    --white:#ffffff;
+    --muted:#5d6d64;
+    --line:#ecdfcc;
+    /* Frutas */
+    --lime:#7fbf3a;
+    --mint:#2fb594;
+    --mango:#ffb31a;
+    --citrus:#ff8a00;
+    --coral:#ff5a3c;
+    --pitaya:#e2337a;
+    --berry:#c4122f;
+    --wa:#25d366;
+    --display:"Clash Grotesk", "Jost", system-ui, sans-serif;
+    --sans:"Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r:28px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:76px}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1;margin:0;letter-spacing:-.03em}
+  .kicker{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink)}
+  .kicker::before{content:"";width:22px;height:2px;background:var(--k, var(--citrus));border-radius:2px}
+  .section{padding:112px 0}
+  .section-head{max-width:760px;margin:0 auto 60px;text-align:center}
+  .section-head h2{font-size:clamp(2.4rem,6vw,4.4rem);margin:16px 0 18px}
+  .section-head p{color:var(--muted);margin:0;font-size:1.1rem;font-weight:300}
+  .hl{color:var(--hl, var(--citrus))}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:999px;font-family:var(--sans);font-weight:600;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .15s ease,background .2s,color .2s,box-shadow .2s,opacity .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{background:var(--ink-2);box-shadow:0 12px 26px -12px rgba(20,51,42,.6)}
+  .btn-fruit{background:var(--citrus);color:#fff}
+  .btn-fruit:hover{background:var(--coral);box-shadow:0 12px 26px -10px rgba(255,90,60,.6)}
+  .btn-mango{background:var(--mango);color:var(--ink)}
+  .btn-mango:hover{box-shadow:0 12px 26px -10px rgba(255,179,26,.7)}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-line:hover{background:var(--ink);color:#fff}
+  .btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+  .btn-outline-light:hover{background:#fff;color:var(--ink)}
+  .btn[disabled], .btn.is-disabled{opacity:.35;pointer-events:none}
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-block{width:100%}
+  .text-link{background:none;border:0;padding:0 0 2px;font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--c, var(--ink));cursor:pointer;border-bottom:2px solid currentColor}
+  .text-link:hover{opacity:.7}
+
+  /* Ticker */
+  .ticker{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-size:.84rem}
+  .ticker-track{display:inline-flex;gap:44px;padding:10px 0;animation:ticker 45s linear infinite}
+  .ticker-track span{display:inline-flex;align-items:center;gap:12px}
+  .ticker-track i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  @keyframes ticker{to{transform:translateX(-50%)}}
+
+  /* Header */
+  header.nav{position:sticky;top:0;z-index:40;background:rgba(255,248,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;gap:16px}
+  .nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  .nav-links a{text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;position:relative}
+  .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--citrus);transition:right .25s}
+  .nav-links a:hover::after{right:0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;justify-self:center}
+  .brand svg{width:30px;height:30px}
+  .brand-name{font-family:var(--display);font-weight:600;letter-spacing:.06em;font-size:1.4rem;line-height:1}
+  .nav-cta{justify-self:end}
+  .nav-cta .btn{padding:11px 18px;font-size:.74rem}
+  .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;justify-self:start}
+  .menu-btn span{display:block;width:24px;height:2px;background:var(--ink);margin:6px 0;border-radius:2px}
+  .mobile-menu{display:none;border-top:1px solid var(--line);background:var(--cream)}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:16px 24px;border-bottom:1px solid var(--line);text-decoration:none;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+
+  /* Hero */
+  .hero{position:relative;padding:72px 0 96px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(3rem,7.4vw,6.6rem);letter-spacing:-.045em;margin:20px 0 26px}
+  .hero .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:520px;margin:0 0 36px;font-weight:300}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .fruit-dots{display:flex;gap:8px;margin-top:40px;align-items:center;font-size:.8rem;color:var(--muted)}
+  .fruit-dots i{width:14px;height:14px;border-radius:50%;display:inline-block;margin-right:-4px;border:2px solid var(--cream)}
+  .fruit-dots span{margin-left:14px}
+  .hero-art{position:relative;justify-self:center;width:min(100%,520px);aspect-ratio:1/1.05}
+  .blob{position:absolute;border-radius:50%;filter:saturate(1.05)}
+  .blob.b1{inset:6% 4% 0 8%;background:radial-gradient(circle at 35% 30%,#ffd36b,var(--mango) 55%,var(--citrus));border-radius:46% 54% 50% 50% / 52% 46% 54% 48%}
+  .blob.b2{width:30%;aspect-ratio:1;left:-4%;top:4%;background:var(--pitaya)}
+  .blob.b3{width:14%;aspect-ratio:1;right:2%;top:8%;background:var(--citrus)}
+  .blob.b4{width:11%;aspect-ratio:1;right:14%;top:2%;background:var(--berry)}
+  .hero-photo{position:absolute;inset:6% 4% 0 8%;border-radius:46% 54% 50% 50% / 52% 46% 54% 48%;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff6e6,#ffe4bd 75%)}
+  .hero-photo img{width:84%;height:94%;margin-top:6%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.05) saturate(1.1)}
+  .stamp{position:absolute;left:-3%;bottom:0;width:128px;height:128px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:2;box-shadow:0 16px 30px -14px rgba(20,51,42,.6)}
+  .stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+  .stamp b{font-family:var(--display);font-size:1.7rem;letter-spacing:-.02em;line-height:1;text-align:center}
+  .stamp b small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.2em;font-weight:500;color:var(--mango);margin-bottom:2px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* Badges */
+  .badges{background:#fff;padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .badges-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .badge{display:flex;align-items:center;gap:16px}
+  .badge i{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--cream);color:var(--c)}
+  .badge svg{width:28px;height:28px}
+  .badge b{display:block;font-family:var(--display);font-size:1.15rem;letter-spacing:-.01em;font-weight:600}
+  .badge span{font-size:.88rem;color:var(--muted);font-weight:300}
+
+  /* Steps */
+  .steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .step{background:#fff;border-radius:var(--r);padding:32px 28px;position:relative;overflow:hidden;transition:transform .25s}
+  .step:hover{transform:translateY(-4px)}
+  .step-num{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--citrus);font-family:var(--display);font-weight:600;font-size:1.1rem}
+  .step h3{font-size:1.6rem;margin:22px 0 10px}
+  .step p{margin:0;color:var(--muted);font-weight:300}
+
+  /* Videos */
+  .reels{background:#f3eadc}
+  .reel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:980px;margin:0 auto}
+  .reel{margin:0}
+  .reel-media{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:var(--ink);box-shadow:0 30px 50px -30px rgba(20,51,42,.55)}
+  .reel-media video{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+  .reel-sound{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(20,51,42,.72);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s}
+  .reel-sound:hover{background:var(--citrus)}
+  .reel-sound svg{width:20px;height:20px}
+  .reel-sound .on{display:none}
+  .reel-sound[aria-pressed="true"] .on{display:block}
+  .reel-sound[aria-pressed="true"] .off{display:none}
+  .reel figcaption{margin-top:16px}
+  .reel figcaption b{display:block;font-family:var(--display);font-size:1.25rem;font-weight:600;letter-spacing:-.02em}
+  .reel figcaption span{color:var(--muted);font-weight:300;font-size:.95rem}
+
+  /* Packs */
+  .packs{background:#fff}
+  .packs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .pack{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:40px 28px 28px;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .pack:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(20,51,42,.35)}
+  .pack::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;top:-70px;display:none}
+  .pack.featured{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .pack.featured::before{display:block;background:var(--mango);opacity:.22}
+  .pack.featured .pack-meta{color:rgba(255,255,255,.65)}
+  .pack.featured .pack-units{color:#fff}
+  .pack-badge{position:absolute;top:20px;left:28px;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:var(--mango);color:var(--ink);padding:5px 10px;border-radius:999px}
+  .pack.featured .pack-units{margin-top:14px}
+  .pack-units{position:relative;font-family:var(--display);font-size:6rem;font-weight:600;line-height:.85;letter-spacing:-.05em;color:var(--ink)}
+  .pack h3{font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin:14px 0 4px}
+  .pack-meta{font-size:.95rem;color:var(--muted);font-weight:300;margin-bottom:40px}
+  .pack-price{font-family:var(--display);font-size:2.5rem;font-weight:600;letter-spacing:-.02em;line-height:1;margin:auto 0 22px}
+  .pack-price small{font-size:1rem;margin-right:4px;font-weight:500}
+  .pack .btn{background:var(--ink);color:#fff}
+  .pack.featured .btn{background:var(--mango);color:var(--ink)}
+  .packs-note{text-align:center;margin:36px auto 0;color:var(--muted);font-weight:300}
+  .packs-note a{color:var(--ink);font-weight:600;text-decoration-color:var(--citrus);text-decoration-thickness:2px;text-underline-offset:4px}
+
+  /* Flavors */
+  .flavor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .flavor{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .flavor:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(20,51,42,.35)}
+  .flavor-img{aspect-ratio:3/4;overflow:hidden;cursor:zoom-in;background:color-mix(in srgb,var(--c) 14%,#fff);border:0;padding:0;display:block;width:100%}
+  .flavor-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .flavor:hover .flavor-img img{transform:scale(1.05)}
+  .flavor-body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+  .flavor-tag{align-self:flex-start;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:12px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,#fff);color:color-mix(in srgb,var(--c) 75%,#000)}
+  .flavor h3{font-size:1.5rem;letter-spacing:-.02em;margin-bottom:6px}
+  .flavor .sub{font-size:.95rem;color:var(--muted);margin:0 0 8px;font-weight:400}
+  .flavor .ing{font-size:.88rem;color:var(--muted);margin:0 0 18px;flex:1;font-weight:300}
+  .flavor .text-link{align-self:flex-start;--c:var(--ink)}
+  .flavor-intro{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-radius:var(--r);padding:36px 30px;display:flex;flex-direction:column;justify-content:flex-end;min-height:100%}
+  .flavor-intro::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;right:-20%;top:-15%;background:#fff;opacity:.06}
+  .flavor-intro > *{position:relative}
+  .flavor-intro .kicker{color:#fff;--k:var(--mango)}
+  .flavor-intro h3{font-size:2.3rem;margin:14px 0 14px}
+  .flavor-intro p{margin:0 0 24px;color:rgba(255,255,255,.78);font-size:.95rem;font-weight:300}
+  .flavor-intro .btn{align-self:flex-start}
+  .week{display:flex;gap:6px;margin-bottom:22px}
+  .week span{flex:1;text-align:center;font-size:.66rem;font-weight:600;letter-spacing:.08em;padding:6px 0;border-radius:8px;background:rgba(255,255,255,.08);color:#fff;border-bottom:2px solid var(--c)}
+
+  /* Shots */
+  .shots{background:linear-gradient(180deg,#fff 0,#fff 30%,var(--cream) 100%)}
+  .shots-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .shots-art{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:#f6efe4}
+  .shots-art img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+  .shots h2{font-size:clamp(2.4rem,5vw,4rem);margin:16px 0 18px}
+  .shots .intro{color:var(--muted);margin:0 0 32px;font-weight:300;font-size:1.05rem}
+  .shot{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 20px;margin-bottom:12px;border-radius:20px;background:#fff;border:1px solid var(--line);transition:transform .2s}
+  .shot:hover{transform:translateX(4px)}
+  .shot .dot{width:38px;height:38px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:600}
+  .shot h3{font-size:1.35rem;letter-spacing:-.02em}
+  .shot p{margin:3px 0 0;font-size:.9rem;color:var(--muted);font-weight:300}
+  .shots-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .shots-meta span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+
+  /* Builder */
+  .builder{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .builder .hl,.cta-band .hl{color:var(--mango)}
+  .builder .wrap{position:relative;z-index:1}
+  .builder .kicker{color:#fff;--k:var(--mango)}
+  .builder .section-head p{color:rgba(255,255,255,.7)}
+  .builder-grid{display:grid;grid-template-columns:1.45fr .9fr;gap:40px;align-items:start}
+  .size-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:36px}
+  .size-btn{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:20px;color:#fff;padding:16px 10px;font-family:var(--sans);cursor:pointer;text-align:center;transition:all .2s}
+  .size-btn b{display:block;font-family:var(--display);font-size:2.2rem;font-weight:600;line-height:1;letter-spacing:-.03em}
+  .size-btn span{font-size:.75rem;opacity:.7}
+  .size-btn:hover{border-color:var(--mango)}
+  .size-btn[aria-pressed="true"]{background:var(--mango);border-color:var(--mango);color:var(--ink)}
+  .pick-group{margin-bottom:32px}
+  .pick-group h4{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mango);margin:0 0 10px;font-weight:600}
+  .pick-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pick{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:18px;background:rgba(255,255,255,.06);border:1.5px solid transparent;transition:background .2s,border-color .2s}
+  .pick.has{border-color:var(--c);background:rgba(255,255,255,.1)}
+  .pick img,.pick .swatch{width:46px;height:46px;object-fit:cover;flex:none;border-radius:12px}
+  .pick .swatch{background:var(--c)}
+  .pick-name{flex:1;font-size:.98rem;line-height:1.25;min-width:0}
+  .pick.has .pick-name{font-weight:600}
+  .stepper{display:flex;align-items:center;gap:4px}
+  .stepper button{width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;display:grid;place-items:center;font-family:var(--sans)}
+  .stepper button[data-d="1"]:not(:disabled){background:#fff;border-color:#fff;color:var(--ink)}
+  .stepper button:hover:not(:disabled){filter:brightness(1.1)}
+  .stepper button:disabled{opacity:.25;cursor:not-allowed}
+  .stepper output{min-width:24px;text-align:center;font-weight:600}
+  .summary{position:sticky;top:100px;background:var(--cream);color:var(--ink);padding:30px;border-radius:var(--r)}
+  .summary .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .summary h3{font-size:1.8rem}
+  .summary .price{font-family:var(--display);font-size:2.1rem;font-weight:600;letter-spacing:-.02em;color:var(--citrus)}
+  .progress{height:10px;background:var(--line);margin:22px 0 10px;border-radius:999px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--citrus);border-radius:999px;transition:width .3s ease}
+  .progress-label{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-weight:600}
+  .summary ul{list-style:none;padding:0;margin:0 0 22px;font-size:.95rem}
+  .summary li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .summary li span{display:flex;align-items:center;gap:10px}
+  .summary li i{width:10px;height:10px;border-radius:50%;flex:none}
+  .summary li.empty{color:var(--muted);border:0;font-weight:300}
+  .summary .actions{display:grid;gap:10px}
+  .summary .tiny{font-size:.82rem;color:var(--muted);text-align:center;margin:8px 0 4px;font-weight:300}
+  .summary .links{display:flex;justify-content:center;gap:24px;margin-top:6px}
+  .btn-izi{background:#ff4b55;color:#fff}
+
+  /* FAQ */
+  .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+  .faq-grid h2{font-size:clamp(2.4rem,5vw,4rem);margin-top:16px}
+  details{background:#fff;border-radius:20px;margin-bottom:12px;padding:0 24px;border:1px solid var(--line)}
+  summary{cursor:pointer;list-style:none;padding:22px 0;font-size:1.1rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--cream);color:var(--citrus);font-size:1.2rem;transition:transform .25s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin:0 0 22px;color:var(--muted);font-weight:300;max-width:620px}
+
+  /* CTA + footer */
+  .cta-band{position:relative;overflow:hidden;background:var(--ink-2);color:#fff;text-align:center;padding:128px 0}
+  .cta-band .wrap{position:relative;z-index:1}
+  .cta-band h2{font-size:clamp(2.8rem,8vw,6.2rem);letter-spacing:-.045em;margin-bottom:22px;color:#fff}
+  .cta-band p{color:rgba(255,255,255,.7);margin:0 0 40px;font-size:1.15rem;font-weight:300}
+  .cta-band .hero-ctas{justify-content:center}
+  footer{background:var(--ink);color:rgba(255,255,255,.7);padding:56px 0 32px;font-size:.92rem;font-weight:300}
+  .foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-start}
+  footer .brand{justify-self:start;color:#fff}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--mango)}
+  .foot-links{display:grid;gap:10px}
+  .foot-label{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mango);margin-bottom:6px;font-weight:600}
+  .copy{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.78rem;color:rgba(255,255,255,.45)}
+
+  /* Floating WA + toast + lightbox */
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px -8px rgba(0,0,0,.4);transition:transform .2s}
+  .wa-float:hover{transform:scale(1.07)}
+  .has-host-badge .wa-float{bottom:92px}   /* deja espacio si Netlify muestra su sello abajo */
+  .has-host-badge .toast{bottom:96px}
+  .wa-float svg{width:30px;height:30px;color:#fff}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font-size:.88rem;z-index:70;transition:transform .3s ease;display:flex;gap:16px;align-items:center;max-width:calc(100% - 120px);box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+  .toast.show{transform:translate(-50%,0)}
+  .toast a{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap;color:var(--mango);text-decoration:none}
+  .lightbox{position:fixed;inset:0;background:rgba(20,51,42,.92);z-index:80;display:none;place-items:center;padding:20px}
+  .lightbox.open{display:grid}
+  .lightbox img{max-height:90vh;width:auto;border-radius:20px}
+  .lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;font-size:1.4rem;cursor:pointer}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .flavor-grid{grid-template-columns:repeat(3,1fr)}
+    .packs-grid{grid-template-columns:repeat(2,1fr)}
+    .steps-grid{grid-template-columns:repeat(2,1fr)}
+    .badges-row{grid-template-columns:repeat(2,1fr)}
+    .builder-grid{grid-template-columns:1fr}
+    .summary{position:static}
+    .faq-grid{grid-template-columns:1fr;gap:24px}
+  }
+  @media (max-width:860px){
+    .nav-links,.nav-cta .btn span{display:none}
+    .menu-btn{display:block}
+    .nav-cta .btn{padding:10px 12px}
+    .hero-grid{grid-template-columns:1fr;gap:24px}
+    .hero{padding:40px 0 72px}
+    .hero-art{width:min(100%,420px)}
+    .shots-grid{grid-template-columns:1fr;gap:40px}
+    .flavor-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .flavor-intro{grid-column:1 / -1}
+    .section{padding:84px 0}
+  }
+  @media (max-width:560px){
+    .reel-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:74%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+    .reel-grid::-webkit-scrollbar{display:none}
+    .reel{scroll-snap-align:center}
+    .wrap{padding:0 16px}
+    .section{padding:68px 0}
+    .section-head{margin-bottom:40px}
+    .hero h1{margin:16px 0 20px}
+    .stamp{width:104px;height:104px}
+    .stamp b{font-size:1.35rem}
+    .pick-list{grid-template-columns:1fr}
+    .steps-grid{grid-template-columns:1fr;gap:12px}
+    .step{padding:24px 22px;display:grid;grid-template-columns:auto 1fr;column-gap:18px}
+    .step h3{margin:4px 0 6px;font-size:1.35rem}
+    .step p{grid-column:2}
+    .badges-row{grid-template-columns:1fr 1fr;gap:18px 12px}
+    .badge{flex-direction:column;align-items:flex-start;gap:10px}
+    .badge i{width:52px;height:52px}
+    .packs-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .pack{padding:44px 16px 18px}
+    .pack-units{font-size:4.2rem}
+    .pack-meta{margin-bottom:26px}
+    .pack-price{font-size:1.8rem}
+    .pack-badge{left:16px;top:14px;font-size:.55rem}
+    .pack .btn{padding:13px 10px}
+    .flavor-body{padding:14px 14px 18px}
+    .flavor h3{font-size:1.15rem}
+    .flavor .ing{display:none}
+    .flavor .sub{font-size:.82rem;margin-bottom:12px}
+    .flavor-tag{font-size:.56rem;padding:3px 8px}
+    .flavor .text-link{font-size:.7rem}
+    .flavor .text-link .long{display:none}
+    .shot{grid-template-columns:auto 1fr;padding:16px}
+    .shot .text-link{grid-column:2;justify-self:start}
+    .size-picker{grid-template-columns:repeat(2,1fr)}
+    .summary{padding:24px}
+    .brand-name{font-size:1.2rem}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <button class="menu-btn" type="button" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    <ul class="nav-links">
+      <li><a href="#packs">Packs</a></li>
+      <li><a href="#sabores">Sabores</a></li>
+      <li><a href="#shots">Shots</a></li>
+    </ul>
+    <a href="#inicio" class="brand" aria-label="Nutrierk, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37V10" stroke="#14332a" stroke-width="1.8" stroke-linecap="round"/><path d="M20 31c-5-1-8-4-9-9 5 0 8 3 9 9z" fill="#ffb31a"/><path d="M20 23c-4-1-7-4-7-8 4 0 7 3 7 8z" fill="#ff8a00"/><path d="M20 31c5-1 8-4 9-9-5 0-8 3-9 9z" fill="#7fbf3a"/><path d="M20 23c4-1 7-4 7-8-4 0-7 3-7 8z" fill="#2fb594"/><path d="M20 14c-2.2-2.2-2.2-6 0-9 2.2 3 2.2 6.8 0 9z" fill="#e2337a"/></svg>
+      <span class="brand-name">NUTRIERK</span>
+    </a>
+    <div class="nav-cta">
+      <a class="btn btn-dark" data-wa="Hola Nutrierk 👋 Quiero información sobre sus packs." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-wa"/></svg><span>Pedir ahora</span>
+      </a>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#packs">Packs</a><a href="#sabores">Sabores</a><a href="#shots">Shots</a><a href="#arma">Arma tu pack</a><a href="#faq">Preguntas</a>
+  </nav>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker reveal">Healthy Nutrition &amp; Vitality</span>
+        <h1 class="reveal">Nutrición real, <span class="hl">lista en un minuto.</span></h1>
+        <p class="lead reveal">Bolsitas de fruta y verdura fresca listas para licuar y shots 100% naturales. Combina tus sabores y arma tu pack.</p>
+        <div class="hero-ctas reveal">
+          <a href="#arma" class="btn btn-fruit">Arma tu pack</a>
+          <a href="#packs" class="btn btn-line">Ver precios</a>
+        </div>
+        <div class="fruit-dots reveal" id="heroDots"></div>
+      </div>
+      <div class="hero-art reveal">
+        <span class="blob b3"></span>
+        <div class="hero-photo"><img src="img/shots.jpg" alt="Shots Nutrierk: Detox, Power y Cúrcuma" fetchpriority="high"></div>
+        <div class="stamp">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="Jost, sans-serif" font-size="8.6" font-weight="600" letter-spacing="2.6" fill="#fff"><textPath href="#circ">100% NATURAL · FRUTA FRESCA · LISTO EN 1 MIN ·</textPath></text></svg>
+          <b><small>DESDE</small>S/ 35</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELLOS -->
+  <section class="badges">
+    <div class="wrap badges-row reveal">
+      <div class="badge" style="--c:var(--lime)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21c-5-3-7-7-7-11 3 0 5 1 7 4 2-3 4-4 7-4 0 4-2 8-7 11z"/><path d="M12 21V9M12 9c0-3 1-5 3-6"/></svg></i><div><b>100% natural</b><span>Solo fruta, verdura y raíces</span></div></div>
+      <div class="badge" style="--c:var(--citrus)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="7"/><path d="M12 6c0-2 1-3 3-3M9 13h6M12 10v6"/></svg></i><div><b>Fruta fresca</b><span>Cortada y lista para usar</span></div></div>
+      <div class="badge" style="--c:var(--pitaya)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 3h4"/></svg></i><div><b>Listo en 1 min</b><span>Vacía, licúa y disfruta</span></div></div>
+      <div class="badge" style="--c:var(--mint)"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 14v5M14 16.5h5"/></svg></i><div><b>Combina sabores</b><span>Mismo precio por pack</span></div></div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="section" id="como">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Así de fácil</span>
+        <h2>¿Cómo <span class="hl">funciona</span>?</h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step reveal" style="--c:var(--lime)"><div class="step-num">1</div><h3>Elige tu pack.</h3><p>7, 15, 21 o 28 unidades. Uno al día para una semana o para todo el mes.</p></div>
+        <div class="step reveal" style="--c:var(--mango)"><div class="step-num">2</div><h3>Combina.</h3><p>Mezcla bolsitas y shots como quieras. Los packs combinados cuestan lo mismo.</p></div>
+        <div class="step reveal" style="--c:var(--citrus)"><div class="step-num">3</div><h3>Paga fácil.</h3><p>Con tarjeta mediante link de pago Izipay, o coordina tu pago por WhatsApp.</p></div>
+        <div class="step reveal" style="--c:var(--pitaya)"><div class="step-num">4</div><h3>Licúa.</h3><p>Saca una bolsita del congelador, licúala con agua y listo. Sin pelar, sin picar.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section class="section reels" id="videos">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Míralo en acción</span>
+        <h2>Así lo <span class="hl">hacemos.</span></h2>
+        <p>Fruta fresca que lavamos, picamos, embolsamos y congelamos para que tú solo tengas que licuar.</p>
+      </div>
+      <div class="reel-grid">
+        <figure class="reel reveal">
+          <div class="reel-media"><video src="video/proceso.mp4" poster="video/proceso.jpg" muted loop playsinline preload="none"></video><button class="reel-sound" type="button" aria-pressed="false" aria-label="Activar sonido"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ic-mute"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ic-sound"/></svg></button></div>
+          <figcaption><b>De la fruta a tu congelador</b><span>Lava, pica, embolsa y congela.</span></figcaption>
+        </figure>
+        <figure class="reel reveal">
+          <div class="reel-media"><video src="video/packs.mp4" poster="video/packs.jpg" muted loop playsinline preload="none"></video><button class="reel-sound" type="button" aria-pressed="false" aria-label="Activar sonido"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ic-mute"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ic-sound"/></svg></button></div>
+          <figcaption><b>Conoce Nutrierk</b><span>Bolsitas y shots para toda la semana.</span></figcaption>
+        </figure>
+        <figure class="reel reveal">
+          <div class="reel-media"><video src="video/shots.mp4" poster="video/shots.jpg" muted loop playsinline preload="none"></video><button class="reel-sound" type="button" aria-pressed="false" aria-label="Activar sonido"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ic-mute"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#ic-sound"/></svg></button></div>
+          <figcaption><b>Nuestros shots</b><span>Detox, Power y Cúrcuma.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKS -->
+  <section class="section packs" id="packs">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Precios</span>
+        <h2>Elige tu <span class="hl">pack.</span></h2>
+        <p>Arma tu pack combinado con los sabores que prefieras: el precio es el mismo.</p>
+      </div>
+      <div class="packs-grid reveal" id="packsGrid"></div>
+      <p class="packs-note">¿Quieres algo especial? <a data-wa="Hola Nutrierk 👋 Quiero armar un plan especial." target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
+    </div>
+  </section>
+
+  <!-- SABORES -->
+  <section class="section" id="sabores">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Bolsitas para licuar</span>
+        <h2>Un sabor para cada <span class="hl">momento.</span></h2>
+        <p>Fruta y verdura fresca, cortada y lista. Cada combinación está pensada para un objetivo.</p>
+      </div>
+      <div class="flavor-grid" id="flavorGrid">
+        <div class="flavor-intro reveal">
+          <span class="kicker">Sugerencia</span>
+          <h3>Plan semanal.</h3>
+          <div class="week" id="weekStrip"></div>
+          <p>Empieza la semana con Digestivo, recarga a mitad de semana con Energizante Dorado y cierra con Quemagrasas.</p>
+          <button class="btn btn-mango" type="button" id="suggestBtn">Usar este plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOTS -->
+  <section class="section shots" id="shots">
+    <div class="wrap shots-grid">
+      <div class="shots-art reveal"><img src="img/shots.jpg" alt="Tres botellas de shots Nutrierk de 60 ml" loading="lazy"></div>
+      <div class="reveal">
+        <span class="kicker">Shots · 60 ml</span>
+        <h2>Energía natural en un <span class="hl">sorbo.</span></h2>
+        <p class="intro">Concentrados de fruta, verdura y raíces. 100% naturales.</p>
+        <div id="shotList"></div>
+        <div class="shots-meta"><span>100% natural</span><span>60 ml</span><span>Mantener refrigerado</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARMA TU PACK -->
+  <section class="section builder" id="arma">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">Pack combinado</span>
+        <h2>Arma tu <span class="hl">pack.</span></h2>
+        <p>Elige el tamaño y suma tus sabores. Al completarlo, envía tu pedido por WhatsApp o paga con Izipay.</p>
+      </div>
+      <div class="builder-grid">
+        <div>
+          <div class="size-picker" id="sizePicker" role="group" aria-label="Tamaño del pack"></div>
+          <div class="pick-group"><h4>Bolsitas para licuar</h4><div class="pick-list" id="pickBags"></div></div>
+          <div class="pick-group"><h4>Shots 60 ml</h4><div class="pick-list" id="pickShots"></div></div>
+        </div>
+        <aside class="summary" aria-live="polite">
+          <div class="row"><h3 id="sumTitle">Pack de 7</h3><div class="price" id="sumPrice">S/ 35</div></div>
+          <div class="progress"><i id="sumBar"></i></div>
+          <div class="progress-label" id="sumLabel">Elige 7 unidades</div>
+          <ul id="sumList"><li class="empty">Aún no agregas sabores.</li></ul>
+          <div class="actions">
+            <a class="btn btn-dark btn-block is-disabled" id="sendWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-wa"/></svg>Enviar pedido</a>
+            <a class="btn btn-izi btn-block is-disabled" id="payIzi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><use href="#ic-card"/></svg><span id="payIziText">Pagar con Izipay</span></a>
+            <p class="tiny" id="payNote"></p>
+            <div class="links">
+              <button class="text-link" type="button" id="fillBtn">Completar con sugerencia</button>
+              <button class="text-link" type="button" id="clearBtn">Vaciar</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap faq-grid">
+      <div class="reveal">
+        <span class="kicker">Dudas</span>
+        <h2>Todo lo que necesitas <span class="hl">saber.</span></h2>
+      </div>
+      <div class="reveal">
+        <details style="--c:var(--lime)"><summary>¿Cómo preparo mi bolsita?</summary><p>Vacía todo el contenido en la licuadora, agrega agua (o tu bebida favorita) y un poco de hielo si lo deseas, y licúa por un minuto. ¡Listo para tomar!</p></details>
+        <details style="--c:var(--mango)"><summary>¿Puedo combinar sabores en un mismo pack?</summary><p>Sí. Puedes mezclar bolsitas y shots como prefieras; los packs combinados tienen el mismo precio que los packs de un solo sabor.</p></details>
+        <details style="--c:var(--citrus)"><summary>¿Cómo conservo mis productos?</summary><p>Los shots deben mantenerse refrigerados y las bolsitas, en el congelador hasta el momento de licuarlas.</p></details>
+        <details style="--c:var(--pitaya)"><summary>¿Qué medios de pago aceptan?</summary><p>Puedes pagar con tarjeta de débito o crédito mediante nuestro link de pago Izipay. También puedes coordinar otro medio de pago por WhatsApp.</p></details>
+        <details style="--c:var(--mint)"><summary>¿Hacen delivery?</summary><p>Sí, coordinamos la entrega por WhatsApp según tu distrito. Escríbenos y te confirmamos horarios y costo de envío.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap reveal">
+      <h2>Empieza tu semana con <span class="hl">energía.</span></h2>
+      <p>Arma tu pack hoy o escríbenos y te ayudamos a elegir.</p>
+      <div class="hero-ctas">
+        <a href="#arma" class="btn btn-fruit">Arma tu pack</a>
+        <a class="btn btn-outline-light" data-wa="Hola Nutrierk 👋 Quiero ayuda para elegir mi pack." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-wa"/></svg>Escríbenos</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><span class="brand-name">NUTRIERK</span></div>
+        <p style="max-width:280px;margin:14px 0 0">Healthy nutrition &amp; vitality. Bolsitas para licuar y shots 100% naturales.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-label">Contacto</div>
+        <a data-wa="Hola Nutrierk 👋" target="_blank" rel="noopener" id="footPhone">WhatsApp</a>
+        <a id="footIg" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="foot-links">
+        <div class="foot-label">Tienda</div>
+        <a href="#packs">Packs y precios</a>
+        <a href="#arma">Arma tu pack</a>
+        <span>Pagos seguros con Izipay</span>
+      </div>
+    </div>
+    <div class="copy">© <span id="year"></span> Nutrierk. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa="Hola Nutrierk 👋 Quiero hacer un pedido." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ic-wa"/></svg>
+</a>
+<div class="toast" id="toast" role="status"><span id="toastText"></span><a href="#arma">Ver pack</a></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada"><button type="button" aria-label="Cerrar">×</button><img alt=""></div>
+
+<!-- Íconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.98 1-3.63-.24-.37a9.8 9.8 0 0 1-1.5-5.24c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.03 6.95 2.88a9.77 9.77 0 0 1 2.88 6.96c0 5.42-4.41 9.83-9.84 9.83zm8.37-18.2A11.76 11.76 0 0 0 12.04.13C5.5.13.17 5.45.17 12c0 2.09.55 4.13 1.59 5.93L.07 24l6.22-1.63a11.84 11.84 0 0 0 5.75 1.46h.01c6.54 0 11.87-5.32 11.87-11.87 0-3.17-1.24-6.15-3.48-8.39z"/></symbol>
+  <symbol id="ic-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" stroke-linejoin="round"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+  <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z" stroke-linejoin="round"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="ic-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+</svg>
+
+<script>
+/* ======================================================
+   CONFIGURACIÓN — edita solo esta parte
+   ====================================================== */
+const CONFIG = {
+  whatsapp: "51916404695",          // código de país (51) + número, sin espacios
+  instagram: "nutri_erk",
+  // Pega aquí los links de pago que generes en la app Izipay (uno por pack).
+  // Si un link queda vacío, el botón de Izipay se oculta y se cobra por WhatsApp.
+  izipay: {
+    7:  "",
+    15: "",
+    21: "",
+    28: ""
+  }
+};
+
+const PACKS = [
+  { size: 7,  price: 35,  label: "1 semana",  color: "var(--lime)" },
+  { size: 15, price: 70,  label: "2 semanas", color: "var(--mango)", badge: "Mejor precio", featured: true },
+  { size: 21, price: 105, label: "3 semanas", color: "var(--citrus)" },
+  { size: 28, price: 135, label: "1 mes",     color: "var(--pitaya)" }
+];
+
+// color: el tono de cada sabor (se usa en tarjetas, armador y resumen)
+const BAGS = [
+  { id:"digestivo",   name:"Digestivo",          sub:"Salud intestinal · Paz y restauración", tag:"Inicio de semana", color:"#e2337a", day:"L", img:"img/sabores/digestivo.jpg",          mini:"img/sabores/digestivo-mini.jpg", ing:"Papaya, pitahaya, ciruela y avena en hojuelas." },
+  { id:"verde-detox", name:"Verde Detox",        sub:"Reinicio y digestión",                  tag:"Detox",            color:"#6fb12e", day:"M", img:"img/sabores/verde-detox.jpg",        mini:"img/sabores/verde-detox-mini.jpg", ing:"Piña, pepino con cáscara, manzana verde, espinaca, apio y kión." },
+  { id:"energizante", name:"Energizante Dorado", sub:"Fuerza y vitalidad",                    tag:"Mitad de semana",  color:"#f5a300", day:"M", img:"img/sabores/energizante-dorado.jpg", mini:"img/sabores/energizante-dorado-mini.jpg", ing:"Mango, piña, plátano, maracuyá y maca." },
+  { id:"hidratante",  name:"Verde Hidratante",   sub:"Mente clara · Enfoque y ligereza",      tag:"Hidratación",      color:"#2fb594", day:"J", img:"img/sabores/verde-hidratante.jpg",   mini:"img/sabores/verde-hidratante-mini.jpg", ing:"Melón, piña, acelga, menta y limón." },
+  { id:"termogenico", name:"Quemagrasas",        sub:"Metabolismo activo",                    tag:"Fin de semana",    color:"#ff5a3c", day:"V", img:"img/sabores/quemagrasas.jpg",        mini:"img/sabores/quemagrasas-mini.jpg", ing:"Toronja, papaya, pepino, espinaca y kión." },
+  { id:"citrico",     name:"Cítrico Antioxi",    sub:"Inmunidad y piel",                      tag:"Defensas",         color:"#ff8a00", day:"S", img:"img/sabores/citrico-antioxi.jpg",    mini:"img/sabores/citrico-antioxi-mini.jpg", ing:"Naranja, fresas, zanahoria, arándanos y cúrcuma fresca." },
+  { id:"rojo",        name:"Rojo Vital",         sub:"Circulación y resistencia",             tag:"Circulación",      color:"#c4122f", day:"D", img:"img/sabores/rojo-vital.jpg",         mini:"img/sabores/rojo-vital-mini.jpg", ing:"Fresas, beterraga, frambuesas o moras, manzana roja y chía." }
+];
+
+const SHOTS = [
+  { id:"shot-detox",   name:"Shot Detox",      color:"#5d8f22", ing:"Apio, pepino, manzana verde, espinaca y kión." },
+  { id:"shot-power",   name:"Shot Power",      color:"#9e1636", ing:"Remolacha, manzana roja, zanahoria, cúrcuma y kión." },
+  { id:"shot-curcuma", name:"Shot de Cúrcuma", color:"#f29d00", ing:"Naranja, limón, zanahoria, cúrcuma, kión y pimienta negra." }
+];
+
+/* ====================================================== */
+
+const ALL = [...BAGS, ...SHOTS];
+const state = { size: 7, counts: {} };
+const $ = (s, r=document) => r.querySelector(s);
+const waLink = msg => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+const pack = () => PACKS.find(p => p.size === state.size);
+const total = () => Object.values(state.counts).reduce((a,b)=>a+b,0);
+
+// Ticker y detalles de color
+const tick = [...BAGS.map(b => [`${b.name} | ${b.sub.split(" · ")[0]}`, b.color]), ["Packs desde S/ 35","#ffb31a"], ["Combina sabores al mismo precio","#2fb594"]];
+$("#ticker").innerHTML = [...tick, ...tick].map(([t,c]) => `<span><i style="background:${c}"></i>${t}</span>`).join("");
+$("#heroDots").innerHTML = BAGS.map(b => `<i style="background:${b.color}"></i>`).join("") + `<span>7 sabores + 3 shots</span>`;
+$("#weekStrip").innerHTML = BAGS.map(b => `<span style="--c:${b.color}" title="${b.name}">${b.day}</span>`).join("");
+
+// Links fijos
+document.querySelectorAll("[data-wa]").forEach(a => a.href = waLink(a.dataset.wa));
+const phonePretty = CONFIG.whatsapp.replace(/^51/,"").replace(/(\d{3})(\d{3})(\d{3})/,"$1 $2 $3");
+$("#footPhone").textContent = "WhatsApp " + phonePretty;
+$("#footIg").href = `https://instagram.com/${CONFIG.instagram}`;
+$("#footIg").textContent = "@" + CONFIG.instagram;
+$("#year").textContent = new Date().getFullYear();
+
+// Menú móvil
+$("#menuBtn").addEventListener("click", () => {
+  const open = $("#mobileMenu").classList.toggle("open");
+  $("#menuBtn").setAttribute("aria-expanded", open);
+});
+$("#mobileMenu").addEventListener("click", e => { if (e.target.tagName === "A") $("#mobileMenu").classList.remove("open"); });
+
+// Packs
+$("#packsGrid").innerHTML = PACKS.map(p => `
+  <article class="pack${p.featured ? " featured" : ""}" style="--c:${p.color}">
+    ${p.badge ? `<span class="pack-badge">${p.badge}</span>` : ""}
+    <div class="pack-units">${p.size}</div>
+    <h3>Unidades</h3>
+    <div class="pack-meta">${p.label}</div>
+    <div class="pack-price"><small>S/</small>${p.price}</div>
+    <button class="btn btn-block" type="button" data-size="${p.size}">Elegir</button>
+  </article>`).join("");
+$("#packsGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-size]"); if (!b) return;
+  setSize(+b.dataset.size); $("#arma").scrollIntoView();
+});
+
+// Sabores
+$("#flavorGrid").insertAdjacentHTML("beforeend", BAGS.map(f => `
+  <article class="flavor reveal" style="--c:${f.color}">
+    <button class="flavor-img" type="button" data-zoom="${f.img}" aria-label="Ampliar ${f.name}"><img src="${f.img}" alt="${f.name}: ingredientes de la bebida Nutrierk" loading="lazy"></button>
+    <div class="flavor-body">
+      <span class="flavor-tag">${f.tag}</span>
+      <h3>${f.name}</h3>
+      <p class="sub">${f.sub}</p>
+      <p class="ing">${f.ing}</p>
+      <button class="text-link" type="button" data-add="${f.id}">+ Agregar<span class="long"> al pack</span></button>
+    </div>
+  </article>`).join(""));
+
+// Shots
+$("#shotList").innerHTML = SHOTS.map(s => `
+  <div class="shot" style="--c:${s.color}">
+    <span class="dot">${s.name.replace("Shot ","").replace("de ","")[0]}</span>
+    <div><h3>${s.name}</h3><p>${s.ing}</p></div>
+    <button class="text-link" type="button" data-add="${s.id}" style="--c:${s.color}">+ Agregar</button>
+  </div>`).join("");
+
+document.addEventListener("click", e => {
+  const add = e.target.closest("[data-add]");
+  if (add) change(add.dataset.add, +1, true);
+  const z = e.target.closest("[data-zoom]");
+  if (z) { const lb = $("#lightbox"); $("img", lb).src = z.dataset.zoom; lb.classList.add("open"); }
+});
+$("#lightbox").addEventListener("click", e => { if (e.target.tagName !== "IMG") e.currentTarget.classList.remove("open"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("#lightbox").classList.remove("open"); });
+
+// Armador
+$("#sizePicker").innerHTML = PACKS.map(p => `<button class="size-btn" type="button" data-pick="${p.size}" aria-pressed="false"><b>${p.size}</b><span>S/ ${p.price} · ${p.label}</span></button>`).join("");
+$("#sizePicker").addEventListener("click", e => { const b = e.target.closest("[data-pick]"); if (b) setSize(+b.dataset.pick); });
+
+const pickRow = (f, isShot) => `
+  <div class="pick" data-row="${f.id}" style="--c:${f.color}">
+    ${isShot ? `<span class="swatch"></span>` : `<img src="${f.mini}" alt="" loading="lazy">`}
+    <span class="pick-name">${f.name}</span>
+    <span class="stepper">
+      <button type="button" data-step="${f.id}" data-d="-1" aria-label="Quitar ${f.name}">−</button>
+      <output id="c-${f.id}">0</output>
+      <button type="button" data-step="${f.id}" data-d="1" aria-label="Agregar ${f.name}">+</button>
+    </span>
+  </div>`;
+$("#pickBags").innerHTML = BAGS.map(f => pickRow(f,false)).join("");
+$("#pickShots").innerHTML = SHOTS.map(f => pickRow(f,true)).join("");
+document.querySelector(".builder").addEventListener("click", e => {
+  const b = e.target.closest("[data-step]"); if (b) change(b.dataset.step, +b.dataset.d);
+});
+
+function setSize(n){
+  state.size = n;
+  let over = total() - n;
+  for (const id of Object.keys(state.counts).reverse()){
+    while (over > 0 && state.counts[id] > 0){ state.counts[id]--; over--; }
+    if (!state.counts[id]) delete state.counts[id];
+  }
+  render();
+}
+
+function change(id, d, fromCard){
+  const cur = state.counts[id] || 0;
+  if (d > 0 && total() >= state.size){ toast(`Tu pack de ${state.size} ya está completo`); return; }
+  const next = Math.max(0, cur + d);
+  if (next) state.counts[id] = next; else delete state.counts[id];
+  render();
+  if (fromCard){ const f = ALL.find(x=>x.id===id); toast(`${f.name} agregado · ${total()}/${state.size}`); }
+  else if (innerWidth <= 1024){ toast(total() === state.size ? `¡Pack completo! ${total()}/${state.size}` : `Llevas ${total()} de ${state.size}`); }
+}
+
+function fillSuggested(){
+  const order = BAGS.map(b=>b.id);
+  let i = 0;
+  while (total() < state.size){ const id = order[i % order.length]; state.counts[id] = (state.counts[id]||0)+1; i++; }
+  render();
+}
+
+function render(){
+  const p = pack(), t = total(), done = t === p.size;
+  document.querySelectorAll("[data-pick]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.pick === p.size));
+  ALL.forEach(f => {
+    const c = state.counts[f.id] || 0;
+    $("#c-"+f.id).textContent = c;
+    $(`[data-row="${f.id}"]`).classList.toggle("has", c > 0);
+    $(`[data-step="${f.id}"][data-d="-1"]`).disabled = c === 0;
+    $(`[data-step="${f.id}"][data-d="1"]`).disabled = t >= p.size;
+  });
+  $("#sumTitle").textContent = `Pack de ${p.size}`;
+  $("#sumPrice").textContent = `S/ ${p.price}`;
+  $("#sumBar").style.width = (t / p.size * 100) + "%";
+  $("#sumLabel").textContent = done ? "¡Pack completo!" : `${t} de ${p.size} · faltan ${p.size - t}`;
+  const items = ALL.filter(f => state.counts[f.id]);
+  $("#sumList").innerHTML = items.length
+    ? items.map(f => `<li><span><i style="background:${f.color}"></i>${f.name}</span><b>× ${state.counts[f.id]}</b></li>`).join("")
+    : `<li class="empty">Aún no agregas sabores.</li>`;
+
+  const msg = `Hola Nutrierk 👋 Quiero mi *Pack de ${p.size} unidades (S/ ${p.price})*:\n` +
+    items.map(f => `• ${state.counts[f.id]} × ${f.name}`).join("\n") +
+    `\n\nNombre:\nDistrito / dirección:\nForma de pago: ${CONFIG.izipay[p.size] ? "Izipay (link de pago)" : "por coordinar"}`;
+  const wa = $("#sendWa");
+  wa.href = waLink(msg);
+  wa.classList.toggle("is-disabled", !done);
+
+  const izi = $("#payIzi"), link = CONFIG.izipay[p.size];
+  izi.style.display = link ? "" : "none";
+  if (link){ izi.href = link; izi.classList.toggle("is-disabled", !done); $("#payIziText").textContent = `Pagar S/ ${p.price} con Izipay`; }
+  $("#payNote").textContent = link
+    ? "Paga con tarjeta y envíanos tu pedido por WhatsApp para coordinar la entrega."
+    : "Te enviamos el link de pago Izipay por WhatsApp al confirmar tu pedido.";
+}
+
+let toastTimer;
+function toast(text){
+  $("#toastText").textContent = text;
+  const el = $("#toast"); el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove("show"), 2400);
+}
+
+$("#fillBtn").addEventListener("click", fillSuggested);
+$("#clearBtn").addEventListener("click", () => { state.counts = {}; render(); });
+$("#suggestBtn").addEventListener("click", () => { state.counts = {}; setSize(7); fillSuggested(); $("#arma").scrollIntoView(); });
+
+// Videos: se reproducen sin sonido al verse en pantalla; el botón activa el audio
+const reels = [...document.querySelectorAll(".reel video")];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if ("IntersectionObserver" in window && !calm){
+  const vio = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) en.target.play().catch(()=>{}); else en.target.pause();
+  }), { threshold: .6 });
+  reels.forEach(v => vio.observe(v));
+}
+reels.forEach(v => v.addEventListener("click", () => v.paused ? v.play().catch(()=>{}) : v.pause()));
+document.querySelectorAll(".reel-sound").forEach(btn => btn.addEventListener("click", () => {
+  const v = btn.parentElement.querySelector("video"), turnOn = v.muted;
+  reels.forEach(o => { o.muted = true; o.parentElement.querySelector(".reel-sound").setAttribute("aria-pressed","false"); });
+  if (turnOn){ v.muted = false; v.play().catch(()=>{}); btn.setAttribute("aria-pressed","true"); btn.setAttribute("aria-label","Silenciar"); }
+  else btn.setAttribute("aria-label","Activar sonido");
+}));
+
+// Si el hosting inserta su sello abajo (p. ej. "Powered by Netlify"), sube el botón de WhatsApp para que no quede tapado
+const badgeCheck = setInterval(() => {
+  if (document.getElementById("nl-badge-frame")){ document.body.classList.add("has-host-badge"); clearInterval(badgeCheck); }
+}, 500);
+setTimeout(() => clearInterval(badgeCheck), 10000);
+
+// Animación al hacer scroll
+const io = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+}, { threshold: .12, rootMargin: "0px 0px -40px 0px" }) : null;
+document.querySelectorAll(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
+render();
+</script>
+</body>
+</html>
